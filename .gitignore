@@ -1,0 +1,10 @@
+*.tmp.mp4
+.DS_Store
+.bot/
+.claude/skills/montazh-pro/models/
+.kreativ/
+.matin/
+.montazh/
+.sait/
+.suret/
+__pycache__/
