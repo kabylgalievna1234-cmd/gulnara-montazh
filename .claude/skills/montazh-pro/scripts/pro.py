@@ -174,6 +174,20 @@ def missing_modules():
     return miss
 
 
+def missing_gl():
+    """системные библиотеки, без которых mediapipe падает на Linux (libEGL / libGLESv2)"""
+    if not sys.platform.startswith("linux"):
+        return []
+    import ctypes
+    miss = []
+    for lib, pkg in (("libEGL.so.1", "libegl1"), ("libGLESv2.so.2", "libgles2")):
+        try:
+            ctypes.CDLL(lib)
+        except OSError:
+            miss.append(pkg)
+    return miss
+
+
 def maybe_reexec():
     """если пакетов нет в текущем python, но есть готовое окружение — перезапуститься в нём"""
     if not missing_modules():
@@ -187,9 +201,10 @@ def cmd_setup(a):
     pk = ["numpy", "opencv-python-headless", "pillow", "mediapipe", "faster-whisper"]
     if shutil.which("uv"):
         print("ставлю окружение через uv (Python 3.12) в %s …" % VENV)
-        r = subprocess.run(["uv", "venv", "-q", "--python", "3.12", VENV])
-        if r.returncode != 0:
-            die("uv venv не удался")
+        if not os.path.isfile(os.path.join(VENV, "bin", "python")):  # повторный setup не должен падать
+            r = subprocess.run(["uv", "venv", "-q", "--python", "3.12", VENV])
+            if r.returncode != 0:
+                die("uv venv не удался")
         r = subprocess.run(["uv", "pip", "install", "-q", "--python", os.path.join(VENV, "bin", "python")] + pk)
     else:
         print("ставлю пакеты через pip …")
@@ -199,6 +214,16 @@ def cmd_setup(a):
     if r.returncode != 0:
         die("не удалось поставить пакеты: %s" % " ".join(pk))
     fetch_models()
+    gl = missing_gl()
+    if gl and shutil.which("apt-get"):
+        print("ставлю системные библиотеки: %s …" % " ".join(gl))
+        apt = ([] if os.geteuid() == 0 else ["sudo"]) + ["apt-get"]
+        if subprocess.run(apt + ["install", "-y", "-qq"] + gl, stdout=subprocess.DEVNULL).returncode != 0:
+            subprocess.run(apt + ["update", "-qq"])
+            subprocess.run(apt + ["install", "-y", "-qq"] + gl, stdout=subprocess.DEVNULL)
+    gl = missing_gl()
+    if gl:
+        die("нет системных библиотек: %s" % " ".join(gl))
     if not shutil.which("ffmpeg"):
         print("ffmpeg не найден. Поставь: Linux `apt-get install -y ffmpeg`, Mac `brew install ffmpeg`.")
     print("ГОТОВО: окружение поставлено")
@@ -218,6 +243,10 @@ def cmd_check(a):
     miss = missing_modules()
     if miss:
         print("НЕТ пакетов: %s → запусти `python3 %s setup`" % (", ".join(miss), os.path.abspath(__file__)))
+        ok = False
+    gl = missing_gl()
+    if gl:
+        print("НЕТ системных библиотек: %s → запусти setup" % " ".join(gl))
         ok = False
     for f in ("face_landmarker.task", "selfie_multiclass.tflite"):
         if not os.path.isfile(os.path.join(MODELS, f)):

@@ -280,14 +280,16 @@ def align(user, heard):
     # жуық сәйкестік: тең емес блоктарда ұқсас сөздерді жұптастыру
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "replace":
+            j0 = j1  # сөз реті сақталсын: келесі сөз алдыңғысынан бұрынғы уақытқа байланбайды
             for i in range(i1, i2):
                 best, bj = 0.0, None
-                for j in range(j1, j2):
+                for j in range(j0, j2):
                     r = difflib.SequenceMatcher(None, A[i], B[j]).ratio()
                     if r > best:
                         best, bj = r, j
                 if bj is not None and best >= 0.6:
                     t[i] = (heard[bj]["s"], heard[bj]["e"])
+                    j0 = bj + 1
     matched = sum(1 for x in t if x)
     # қалғандарын көршілер арасында интерполяция
     n = len(user)
@@ -307,6 +309,10 @@ def align(user, heard):
             i = j
         else:
             i += 1
+    # басталу уақыты әрқашан өссін, әйтпесе субтитрлер бірінің үстіне бірі шығады
+    for k in range(1, n):
+        a = max(t[k][0], t[k - 1][0] + 0.06)
+        t[k] = (a, max(t[k][1], a + 0.06))
     out = [{"w": u["w"], "a": u["a"], "s": round(a, 3), "e": round(b, 3)} for u, (a, b) in zip(user, t)]
     return out, matched / max(1, n)
 
