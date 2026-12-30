@@ -28,8 +28,8 @@ nav strong{font-size:19px;font-weight:900;color:var(--red)}
 .hero{padding:26px 0 44px}
 .hero .lead{margin:14px 0 22px;font-size:17px;color:var(--muted)}
 .rug{position:relative;border-radius:14px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#ddd}
-.rug svg{display:block;width:100%;height:auto}
-.dirty{position:absolute;inset:0;filter:grayscale(.72) sepia(.45) brightness(.66) contrast(.8);clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.rug img{display:block;width:100%;height:auto}
+.dirty{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
 .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
 .knob::after{content:"↔";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:var(--red);font:900 24px/48px Montserrat,sans-serif;text-align:center;box-shadow:0 3px 12px rgba(18,53,95,.35)}
 .rug input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
@@ -76,30 +76,20 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="horn" fill="none" stroke-linecap="round" stroke-width="11"><path d="M0 46V-4C0-40 48-44 48-12C48 10 20 8 24-10M0-4C0-40-48-44-48-12C-48 10-20 8-24-10"/></g>
-<g id="med"><path d="M0-112L98 0L0 112L-98 0Z" fill="#F6E3B4"/><path d="M0-94L82 0L0 94L-82 0Z" fill="#12507F"/><g stroke="#F6E3B4"><use href="#horn" transform="translate(0 -20) scale(.72)"/><use href="#horn" transform="translate(0 20) rotate(180) scale(.72)"/></g></g>
-<pattern id="edge" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#12507F"/><path d="M0 40L20 6L40 40Z" fill="#F2B632"/><path d="M11 40L20 24L29 40Z" fill="#C4301E"/></pattern>
-<symbol id="carpet" viewBox="0 0 640 520"><rect width="640" height="520" fill="url(#edge)"/><rect x="40" y="40" width="560" height="440" fill="#F6E3B4"/><rect x="50" y="50" width="540" height="420" fill="#C8281B"/>
-<use href="#med" x="320" y="260"/><use href="#med" x="135" y="260"/><use href="#med" x="505" y="260"/>
-<g stroke="#F2B632"><use href="#horn" transform="translate(227 120)"/><use href="#horn" transform="translate(413 120)"/><use href="#horn" transform="translate(227 400) rotate(180)"/><use href="#horn" transform="translate(413 400) rotate(180)"/></g>
-<g fill="#F6E3B4"><path d="M320 76l20 24-20 24-20-24zM320 396l20 24-20 24-20-24zM92 84l20 24-20 24-20-24zM548 84l20 24-20 24-20-24zM92 388l20 24-20 24-20-24zM548 388l20 24-20 24-20-24z"/></g></symbol>
-</defs></svg>
 
 <nav><div class="wrap"><strong>АҚЖАЙЫҚ</strong>
 <div class="lang"><button type="button" data-l="kk" aria-pressed="true" aria-label="Қазақша">ҚАЗ</button><button type="button" data-l="ru" aria-pressed="false" aria-label="Русский">РУС</button></div></div></nav>
 
 <header class="hero"><div class="wrap">
-<h1 data-ru="Помните настоящий цвет своего ковра?">Кіліміңіздің шын түсі есіңізде ме?</h1>
+<h1 data-ru="Помните настоящий цвет своего ковра?">Кілеміңіздің шын түсі есіңізде ме?</h1>
 <p class="lead" data-ru="Моем ковры и чистим мягкую мебель в Атырау. Сами заберём и привезём обратно, бесплатно.">Атырауда кілем жуып, жұмсақ жиһаз тазалаймыз. Өзіміз алып кетіп, қайта әкелеміз, тегін.</p>
 <div class="rug" id="rug">
-<svg viewBox="0 0 640 520" aria-hidden="true"><use href="#carpet"/></svg>
-<div class="dirty"><svg viewBox="0 0 640 520" aria-hidden="true"><use href="#carpet"/></svg></div>
+<img src="kilem.jpg" width="1080" height="994" alt=""><img class="dirty" src="kilem-kir.jpg" width="1080" height="994" alt="">
 <div class="knob"></div>
 <span class="tagl" style="left:12px" data-ru="До">Дейін</span><span class="tagl" style="right:12px" data-ru="После">Кейін</span>
 <input type="range" min="0" max="100" value="50" aria-label="Дейін / Кейін">
 </div>
-<p class="note" data-ru="Проведите пальцем по ковру. Это рисунок для примера.">Кілемді саусағыңызбен сырғытып көріңіз. Бұл мысал ретінде салынған сурет.</p>
+<p class="note" data-ru="Проведите пальцем по ковру. Сторона «До» обработана для наглядности.">Кілемді саусағыңызбен сырғытып көріңіз. «Дейін» жағы көрнекі болу үшін өңделген.</p>
 <a class="btn wa" data-ru="Заказать в WhatsApp">WhatsApp-қа жазу</a>
 </div></header>
 
