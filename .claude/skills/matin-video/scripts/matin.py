@@ -58,8 +58,8 @@ def piper_speakers():
 
 
 def tts_piper(text, out_wav, speaker=0, speed=1.0):
+    v, _ = piper_voice()  # алдымен: piper жоқ болса, осы орнатады
     from piper import SynthesisConfig
-    v, _ = piper_voice()
     cfg = SynthesisConfig(speaker_id=int(speaker), length_scale=1.0 / float(speed or 1.0))
     with wave.open(out_wav, "wb") as wf:
         v.synthesize_wav(text, wf, syn_config=cfg)
