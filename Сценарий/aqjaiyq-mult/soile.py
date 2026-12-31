@@ -118,9 +118,12 @@ EYE = {
  7: [([(538,592),(539,578),(543.6,562.6),(552.6,550),(566,543.5),(584,541),(600,543.5),(615.6,549),(624.6,560),(628.6,576)], [(538,596),(548,612),(565,617),(585,614),(605,608),(620,600),(628.6,585)])],
 }
 PATCH = {1: (438,560), '2k': (683,815), '3k': (230,285), 4: (498,625), '5k': (518,930), '6k': (650,540), 7: (665,590)}   # екі көз арасындағы таза мата
+TINT = (.86, .94, 1.0); LIFT = 0
 def lid(img, T, Bm, b, rug=None):
     if b <= .02: return
-    T, Bm = np.array(T, float), np.array(Bm, float); hh = (Bm[:, 1].max() - T[:, 1].min()); D = hh * 1.7
+    T, Bm = np.array(T, float), np.array(Bm, float)
+    if rug: T[:, 1] -= LIFT
+    hh = (Bm[:, 1].max() - T[:, 1].min()); D = hh * 1.7
     x0, x1 = int(T[0][0]) - 1, int(T[-1][0]) + 2; y0, y1 = int(T[:, 1].min() - D - 2), int(Bm[:, 1].max() + 4)
     xs = np.arange(x0 * Z, x1 * Z) / Z; ys = np.arange(y0 * Z, y1 * Z) / Z; X, Y = np.meshgrid(xs, ys)
     kern = np.hanning(9); kern /= kern.sum(); sm = lambda a: np.convolve(np.pad(a, 4, 'edge'), kern, 'valid')
@@ -130,7 +133,7 @@ def lid(img, T, Bm, b, rug=None):
     A = cv2.remap(img, (X * Z).astype(np.float32), (src * Z).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     old = img[y0 * Z:y1 * Z, x0 * Z:x1 * Z].astype(np.float32); a = np.clip((t + sh - Y) * 1.2 + .5, 0, 1)
     if rug:
-        a = a * np.clip((Y - t) * .6 + 1.5, 0, 1); A *= np.array((.86, .94, 1.0), np.float32)
+        a = a * np.clip((Y - t) * .6 + 1.5, 0, 1); A *= np.array(TINT, np.float32); 
         ln = np.clip(1 - np.abs(Y - (t + sh)) / 3.2, 0, 1) ** .6 * min(1, b * 2); A = A * (1 - ln[..., None]) + np.array((14, 18, 28.)) * ln[..., None]; a = np.maximum(a, ln)
     a = (a * np.clip(np.minimum(xs - xs[0], xs[-1] - xs) / 2, 0, 1)[None])[..., None]
     img[y0 * Z:y1 * Z, x0 * Z:x1 * Z] = np.clip(old * (1 - a) + A * a, 0, 255).astype(np.uint8)
