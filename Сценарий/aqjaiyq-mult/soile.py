@@ -213,7 +213,11 @@ PLAN = {"theme": {"bg": "#FFFFFF", "ink": "#12355F", "accent": "#C4301E"}, "cros
 class P(S.Plan):
     def __init__(self):
         import json
-        json.dump({"name": "aqjaiyq-mult", "folder": B, "images": [], "logo": None, "dur": BODY}, open(D + 'data.json', 'w')); json.dump(PLAN, open(D + 'plan.json', 'w'), ensure_ascii=False)
+        
+        for fn, ob in (('data.json', {"name": "aqjaiyq-mult", "folder": B, "images": [], "logo": None, "dur": BODY}), ('plan.json', PLAN)):
+            tmp = f'{D}{fn}.{os.getpid()}'   # қатар бөліктер соқтығыспасын
+            with open(tmp, 'w') as fh: json.dump(ob, fh, ensure_ascii=False)
+            os.replace(tmp, D + fn)
         super().__init__(D + 'plan.json'); self.o = openness(); self.vid = None; self.pp = None
         def btn(text, price):
             im, pad = self.g.card_base(800, 150, r=40, fill=self.th.acc, outline=self.th.acc)
