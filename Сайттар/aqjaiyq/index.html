@@ -72,7 +72,25 @@ details p{padding:0 0 18px;color:var(--muted)}
 .brand p{margin-bottom:20px;font-weight:700}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.rug canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bar .btn{position:relative;overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){
+.btn{transition:transform .15s}.btn:active{transform:scale(.97)}
+.js .hero h1,.js .hero .lead,.js .hero .rug,.js .hero .btn{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.js .hero .lead{animation-delay:.1s}.js .hero .rug{animation-delay:.2s}.js .hero .btn{animation-delay:.3s}
+.js .bar{animation:bar .5s .5s cubic-bezier(.2,.8,.2,1) both}
+.js .bar .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-90px) skewX(-18deg);animation:shine 6s 3s infinite}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .facts b.rv{transform:scale(.5)}.js .facts b.rv.in{transform:none;transition-timing-function:ease,cubic-bezier(.3,1.7,.5,1)}
+.js .steps li:not(:last-child)::after{transform:scaleY(0);transform-origin:top;transition:transform .7s .35s}
+.js .steps li.in::after{transform:none}
+details[open] p{animation:up .35s both}
+}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes bar{from{transform:translateY(100%)}}
+@keyframes shine{0%{transform:translateX(-90px) skewX(-18deg)}16%,100%{transform:translateX(600px) skewX(-18deg)}}
 </style>
 </head>
 <body>
@@ -85,7 +103,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 <p class="lead" data-ru="Моем ковры и чистим мягкую мебель в Атырау. Вывоз и доставка бесплатно.">Атырауда кілем жуып, жұмсақ жиһаз тазалаймыз. Алып кету және жеткізу тегін.</p>
 <div class="rug" id="rug">
 <img src="keiin.jpg" width="860" height="980" alt=""><img class="dirty" src="deiin.jpg" width="860" height="980" alt="">
-<div class="knob"></div>
+<div class="knob"></div><canvas id="foam" aria-hidden="true"></canvas>
 <span class="tagl" style="left:12px" data-ru="До">Дейін</span><span class="tagl" style="right:12px" data-ru="После">Кейін</span>
 <input type="range" min="0" max="100" value="50" aria-label="Дейін / Кейін">
 </div>
@@ -165,7 +183,38 @@ function lang(l){L=l;document.documentElement.lang=l;els.forEach(function(e){e.i
  try{localStorage.setItem('l',l)}catch(e){} calc()}
 $('.lang button').forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
 id('w').oninput=id('h').oninput=calc;
-$('#rug input')[0].oninput=function(){id('rug').style.setProperty('--x',this.value+'%')};
 var s0='kk';try{s0=localStorage.getItem('l')||'kk'}catch(e){} lang(s0==='ru'?'ru':'kk');
+
+/* анимация: сырғытқанда көпіршік ұшады, бет ашылғанда кілем өзі тазарып көрсетеді */
+(function(){
+var rug=id('rug'),inp=$('#rug input')[0],cv=id('foam'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var bub=[],last=50,raf=0,demo=0,seen=0,prev=0,W,H;
+function size(){var d=Math.min(devicePixelRatio||1,2);W=rug.clientWidth;H=rug.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+function foam(v){var n=Math.min(7,Math.ceil(Math.abs(v-last)*1.3));while(n--&&bub.length<110)bub.push({x:v/100*W+(Math.random()-.5)*26,y:Math.random()*H,r:3+Math.random()*Math.random()*17,u:22+Math.random()*50,p:Math.random()*6,a:0,l:.9+Math.random()*1.1})}
+function wake(){if(!raf){prev=performance.now();raf=requestAnimationFrame(draw)}}
+function set(v){if(!calm){foam(v);wake()}last=v;rug.style.setProperty('--x',v+'%')}
+function draw(t){var dt=Math.min(.05,(t-prev)/1000);prev=t;c.clearRect(0,0,W,H);
+ bub=bub.filter(function(b){return(b.a+=dt)<b.l});
+ bub.forEach(function(b){b.y-=b.u*dt;var x=b.x+Math.sin(b.a*4+b.p)*5,k=Math.min(1,b.a*7),o=Math.min(1,(b.l-b.a)*3),R=b.r*k;
+  c.globalAlpha=o;c.beginPath();c.arc(x,b.y,R,0,7);c.fillStyle='rgba(255,255,255,.34)';c.fill();c.lineWidth=1.4;c.strokeStyle='rgba(255,255,255,.95)';c.stroke();
+  c.beginPath();c.arc(x-R*.35,b.y-R*.35,R*.2,0,7);c.fillStyle='#fff';c.fill()});
+ c.globalAlpha=1;raf=bub.length?requestAnimationFrame(draw):0}
+function stop(){demo=0}
+inp.oninput=function(){stop();set(+this.value)};
+['pointerdown','keydown','touchstart'].forEach(function(e){inp.addEventListener(e,stop,{passive:true})});
+size();addEventListener('resize',size);
+if(calm||!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('js');
+function play(){var t0=performance.now()+700,K=[[0,50],[700,96],[1000,96],[3000,4],[3500,4],[4500,50]];demo=1;
+ (function f(t){if(!demo)return;t=Math.max(0,t-t0);for(var i=1;i<K.length-1&&t>K[i][0];)i++;
+  var a=K[i-1],b=K[i],p=Math.min(1,(t-a[0])/(b[0]-a[0]));p=p*p*(3-2*p);var v=a[1]+(b[1]-a[1])*p;if(v!==last)set(v);inp.value=v;
+  if(t<4500)requestAnimationFrame(f);else demo=0})(performance.now())}
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!seen){seen=1;o.disconnect();play()}},{threshold:.45}).observe(rug);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+$('.facts b,section h2,.tbl caption,.tbl tr,.calc,.steps li,details,.brand img,.brand .btn').forEach(function(e){var g=e.parentNode.children;
+ e.classList.add('rv');e.style.setProperty('--i',e.matches('.facts b')?[].indexOf.call(e.parentNode.parentNode.children,e.parentNode)*1.5:e.tagName==='TR'?[].indexOf.call(g,e):0);io.observe(e)});
+['w','h'].forEach(function(i){id(i).addEventListener('input',function(){id('sum').animate([{transform:'scale(1.08)'},{transform:'none'}],{duration:260,easing:'ease-out'})})});
+id('sum').style.transformOrigin='left';
+})();
 </script>
 </body></html>
