@@ -79,8 +79,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 .sofa{padding-top:52px}.sofa h2{margin-bottom:12px}.sofa p{color:var(--muted);margin-bottom:20px}.sofa .btn{margin-top:20px}
 .clean{font-style:normal;color:var(--red)}
 nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(var(--p,0));transform-origin:left}
-.road{position:relative;height:104px;margin-bottom:26px;border-bottom:3px solid var(--navy);overflow:hidden}
-.road::after{content:"";position:absolute;left:-40px;right:-40px;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 40px)}
+.road{position:relative;height:122px;margin-bottom:26px;border-bottom:3px solid var(--navy);overflow:hidden}
 .road svg{position:absolute;left:0;bottom:-1px;will-change:transform}
 .soap{position:relative;overflow:hidden}.soap>:not(.bb){position:relative;z-index:1}
 .bb{position:absolute;bottom:-50px;border-radius:50%;border:1.5px solid rgba(47,143,196,.4);background:radial-gradient(circle at 32% 30%,#fff 0 9%,transparent 11%),rgba(255,255,255,.35);pointer-events:none}
@@ -170,11 +169,11 @@ details[open] p{animation:up .35s both}
 
 <section><div class="wrap">
 <h2 data-ru="Как заказать">Қалай тапсырыс беремін?</h2>
-<div class="road" id="road" aria-hidden="true"><svg id="van" viewBox="0 0 170 96" width="170" height="96"><g id="body">
+<div class="road" id="road" aria-hidden="true"><svg id="van" viewBox="0 0 170 96" width="204" height="115"><g id="body">
 <rect x="26" y="5" width="92" height="17" rx="8.5" fill="#F1E3C8" stroke="#C4301E" stroke-width="3"/><path d="M40 6v15M104 6v15" stroke="#12355F" stroke-width="3"/><circle cx="111" cy="13.500" r="4" fill="none" stroke="#12355F" stroke-width="2"/>
 <path d="M8 30a8 8 0 0 1 8-8h104c12 0 17 4 23 14l9 15 8 4a7 7 0 0 1 4 6v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#fff" stroke="#12355F" stroke-width="3" stroke-linejoin="round"/>
-<path d="M9.500 58h152v9H9.500z" fill="#C4301E"/><path d="M118 30h6c5 0 9 3 12 8l7 12h-25z" fill="#BFE0F2" stroke="#12355F" stroke-width="2.500" stroke-linejoin="round"/>
-<text x="18" y="48" font-family="Montserrat,sans-serif" font-weight="900" font-size="16" fill="#C4301E" textLength="90" lengthAdjust="spacingAndGlyphs">АҚЖАЙЫҚ</text></g>
+<path d="M9.500 49h140l2 3.500 7.500 3.800q3 1.700 3.500 4.700v5H9.500z" fill="#C4301E"/><path d="M118 30h6c5 0 9 3 12 8l7 12h-25z" fill="#BFE0F2" stroke="#12355F" stroke-width="2.500" stroke-linejoin="round"/>
+<g font-family="Montserrat,sans-serif" font-weight="900"><text x="15" y="43" font-size="17" fill="#C4301E" textLength="97" lengthAdjust="spacingAndGlyphs">АҚЖАЙЫҚ</text><text x="15" y="62.500" font-size="13" fill="#fff" textLength="97" lengthAdjust="spacingAndGlyphs">КІЛЕМ ЖУУ</text></g></g>
 <g class="wh" style="transform-origin:42px 81px"><circle cx="42" cy="81" r="12.500" fill="#12355F"/><circle cx="42" cy="81" r="5.500" fill="#fff"/><path d="M42 70v22M31 81h22" stroke="#7F9BB8" stroke-width="2"/></g>
 <g class="wh" style="transform-origin:131px 81px"><circle cx="131" cy="81" r="12.500" fill="#12355F"/><circle cx="131" cy="81" r="5.500" fill="#fff"/><path d="M131 70v22M120 81h22" stroke="#7F9BB8" stroke-width="2"/></g></svg></div>
 <ol class="steps">
@@ -271,7 +270,7 @@ $('.tbl td:last-child').forEach(function(e){pr.observe(e)});
 var road=id('road'),van=id('van'),wh=$('.wh'),x=null,tick=0,nav=$('nav')[0];
 function drive(){tick=0;var de=document.documentElement;nav.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,de.scrollHeight-innerHeight)));
  var b=road.getBoundingClientRect(),vh=innerHeight;if(b.bottom<-50||b.top>vh+50)return;
- var q=Math.min(1,Math.max(0,(vh*.9-b.top)/(vh*.75))),go=-150+q*(b.width-10);if(x===null)x=go;x+=(go-x)*.16;
+ var q=Math.min(1,Math.max(0,(vh*.9-b.top)/(vh*.75))),go=-184+q*(b.width-30);if(x===null)x=go;x+=(go-x)*.16;
  van.style.transform='translateX('+x+'px)';id('body').style.transform='translateY('+Math.sin(x/7)*.9+'px)';wh.forEach(function(w){w.style.transform='rotate('+x*4.6+'deg)'});
  if(Math.abs(go-x)>.3)ask()}
 function ask(){if(!tick)tick=requestAnimationFrame(drive)}
