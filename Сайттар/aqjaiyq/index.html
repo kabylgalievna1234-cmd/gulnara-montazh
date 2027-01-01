@@ -77,12 +77,22 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 .mult video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
 .mult button{position:absolute;left:50%;top:14px;transform:translateX(-50%);min-height:46px;padding:10px 18px;border:0;border-radius:12px;background:#fff;color:var(--navy);font:800 15px Montserrat,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px rgba(18,53,95,.3)}
 .sofa{padding-top:52px}.sofa h2{margin-bottom:12px}.sofa p{color:var(--muted);margin-bottom:20px}.sofa .btn{margin-top:20px}
+.clean{font-style:normal;color:var(--red)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(var(--p,0));transform-origin:left}
+.road{position:relative;height:104px;margin-bottom:26px;border-bottom:3px solid var(--navy);overflow:hidden}
+.road::after{content:"";position:absolute;left:-40px;right:-40px;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 40px)}
+.road svg{position:absolute;left:0;bottom:-1px;will-change:transform}
+.soap{position:relative;overflow:hidden}.soap>:not(.bb){position:relative;z-index:1}
+.bb{position:absolute;bottom:-50px;border-radius:50%;border:1.5px solid rgba(47,143,196,.4);background:radial-gradient(circle at 32% 30%,#fff 0 9%,transparent 11%),rgba(255,255,255,.35);pointer-events:none}
+.facts .bb{border-color:rgba(255,255,255,.35);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.7) 0 9%,transparent 11%)}
 .bar .btn{position:relative;overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
 .btn{transition:transform .15s}.btn:active{transform:scale(.97)}
 .js .hero h1,.js .hero .lead,.js .hero .rug,.js .hero .btn{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
 .js .hero .lead{animation-delay:.1s}.js .hero .rug{animation-delay:.2s}.js .hero .btn{animation-delay:.3s}
+.js .clean{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--red) 0 48%,#A39A90 52%);background-size:210% 100%;animation:wash 1.5s 1s cubic-bezier(.5,0,.2,1) both}
+.bb{animation:rise var(--t) var(--d) linear infinite}
 .js .bar{animation:bar .5s .5s cubic-bezier(.2,.8,.2,1) both}
 .js .bar .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-90px) skewX(-18deg);animation:shine 6s 3s infinite}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
@@ -93,6 +103,8 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 details[open] p{animation:up .35s both}
 }
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes wash{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes rise{0%{transform:translate(0,0)}50%{transform:translate(var(--s),calc(var(--h)*-.5))}100%{transform:translate(0,calc(var(--h)*-1))}}
 @keyframes bar{from{transform:translateY(100%)}}
 @keyframes shine{0%{transform:translateX(-90px) skewX(-18deg)}16%,100%{transform:translateX(600px) skewX(-18deg)}}
 </style>
@@ -103,7 +115,7 @@ details[open] p{animation:up .35s both}
 <div class="lang"><button type="button" data-l="kk" aria-pressed="true" aria-label="Қазақша">ҚАЗ</button><button type="button" data-l="ru" aria-pressed="false" aria-label="Русский">РУС</button></div></div></nav>
 
 <header class="hero"><div class="wrap">
-<h1 data-ru="Помните настоящий цвет своего ковра?">Кілеміңіздің шын түсі есіңізде ме?</h1>
+<h1 data-ru="Помните <em class=clean>настоящий цвет</em> своего ковра?">Кілеміңіздің <em class="clean">шын түсі</em> есіңізде ме?</h1>
 <p class="lead" data-ru="Моем ковры и чистим мягкую мебель в Атырау. Вывоз и доставка бесплатно.">Атырауда кілем жуып, жұмсақ жиһаз тазалаймыз. Алып кету және жеткізу тегін.</p>
 <div class="rug" id="rug">
 <img src="keiin.jpg" width="860" height="980" alt=""><img class="dirty" src="deiin.jpg" width="860" height="980" alt="">
@@ -158,6 +170,13 @@ details[open] p{animation:up .35s both}
 
 <section><div class="wrap">
 <h2 data-ru="Как заказать">Қалай тапсырыс беремін?</h2>
+<div class="road" id="road" aria-hidden="true"><svg id="van" viewBox="0 0 170 96" width="170" height="96"><g id="body">
+<rect x="26" y="5" width="92" height="17" rx="8.5" fill="#F1E3C8" stroke="#C4301E" stroke-width="3"/><path d="M40 6v15M104 6v15" stroke="#12355F" stroke-width="3"/><circle cx="111" cy="13.500" r="4" fill="none" stroke="#12355F" stroke-width="2"/>
+<path d="M8 30a8 8 0 0 1 8-8h104c12 0 17 4 23 14l9 15 8 4a7 7 0 0 1 4 6v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#fff" stroke="#12355F" stroke-width="3" stroke-linejoin="round"/>
+<path d="M9.500 58h152v9H9.500z" fill="#C4301E"/><path d="M118 30h6c5 0 9 3 12 8l7 12h-25z" fill="#BFE0F2" stroke="#12355F" stroke-width="2.500" stroke-linejoin="round"/>
+<text x="18" y="48" font-family="Montserrat,sans-serif" font-weight="900" font-size="16" fill="#C4301E" textLength="90" lengthAdjust="spacingAndGlyphs">АҚЖАЙЫҚ</text></g>
+<g class="wh" style="transform-origin:42px 81px"><circle cx="42" cy="81" r="12.500" fill="#12355F"/><circle cx="42" cy="81" r="5.500" fill="#fff"/><path d="M42 70v22M31 81h22" stroke="#7F9BB8" stroke-width="2"/></g>
+<g class="wh" style="transform-origin:131px 81px"><circle cx="131" cy="81" r="12.500" fill="#12355F"/><circle cx="131" cy="81" r="5.500" fill="#fff"/><path d="M131 70v22M120 81h22" stroke="#7F9BB8" stroke-width="2"/></g></svg></div>
 <ol class="steps">
 <li><h3 data-ru="Напишите в WhatsApp">WhatsApp-қа жазыңыз</h3><p data-ru="Укажите адрес и примерный размер ковра.">Мекенжайыңызды және кілемнің шамамен қандай өлшемде екенін жазыңыз.</p></li>
 <li><h3 data-ru="Мы заберём ковёр">Кілемді алып кетеміз</h3><p data-ru="Прямо из дома, бесплатно.">Үйіңізден, тегін.</p></li>
@@ -241,6 +260,22 @@ $('.facts b,section h2,.mult,.sofa p,.sofa .btn,.tbl caption,.tbl tr,.calc,.step
  e.classList.add('rv');e.style.setProperty('--i',e.matches('.facts b')?[].indexOf.call(e.parentNode.parentNode.children,e.parentNode)*1.5:e.tagName==='TR'?[].indexOf.call(g,e):0);io.observe(e)});
 ['w','h'].forEach(function(i){id(i).addEventListener('input',function(){id('sum').animate([{transform:'scale(1.08)'},{transform:'none'}],{duration:260,easing:'ease-out'})})});
 id('sum').style.transformOrigin='left';
+/* қалқып жүрген көпіршіктер */
+$('.facts,#mult,#calc,.brand').forEach(function(e,n){e.classList.add('soap');for(var i=0;i<(n?8:6);i++){var b=document.createElement('i'),z=10+Math.random()*(n?30:16);b.className='bb';
+ b.style.cssText='left:'+(i+Math.random())/(n?8:6)*100+'%;width:'+z+'px;height:'+z+'px;--t:'+(n?9+Math.random()*9:5+Math.random()*4)+'s;--d:-'+Math.random()*12+'s;--s:'+(Math.random()*44-22)+'px;--h:'+(e.offsetHeight+110)+'px';e.appendChild(b)}});
+/* бағалар санап шығады */
+function count(td){var end=td.textContent,n=+end.replace(/\D/g,''),t0=performance.now();(function f(t){var q=Math.min(1,Math.max(0,(t-t0)/900));q=1-Math.pow(1-q,3);if(q<1){td.textContent=fmt(Math.round(n*q/50)*50)+' ₸';requestAnimationFrame(f)}else td.textContent=end})(t0)}
+var pr=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pr.unobserve(e.target);count(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+$('.tbl td:last-child').forEach(function(e){pr.observe(e)});
+/* бетті айналдырғанда көлік жүреді, жоғарыда жолақ толады */
+var road=id('road'),van=id('van'),wh=$('.wh'),x=null,tick=0,nav=$('nav')[0];
+function drive(){tick=0;var de=document.documentElement;nav.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,de.scrollHeight-innerHeight)));
+ var b=road.getBoundingClientRect(),vh=innerHeight;if(b.bottom<-50||b.top>vh+50)return;
+ var q=Math.min(1,Math.max(0,(vh*.9-b.top)/(vh*.75))),go=-150+q*(b.width-10);if(x===null)x=go;x+=(go-x)*.16;
+ van.style.transform='translateX('+x+'px)';id('body').style.transform='translateY('+Math.sin(x/7)*.9+'px)';wh.forEach(function(w){w.style.transform='rotate('+x*4.6+'deg)'});
+ if(Math.abs(go-x)>.3)ask()}
+function ask(){if(!tick)tick=requestAnimationFrame(drive)}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);drive();
 })();
 </script>
 </body></html>
