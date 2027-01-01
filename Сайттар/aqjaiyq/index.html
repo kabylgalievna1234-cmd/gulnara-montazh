@@ -73,6 +73,9 @@ details p{padding:0 0 18px;color:var(--muted)}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 24px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .rug canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mult{position:relative;max-width:340px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--navy);aspect-ratio:9/16}
+.mult video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.mult button{position:absolute;left:50%;top:14px;transform:translateX(-50%);min-height:46px;padding:10px 18px;border:0;border-radius:12px;background:#fff;color:var(--navy);font:800 15px Montserrat,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px rgba(18,53,95,.3)}
 .bar .btn{position:relative;overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
@@ -116,6 +119,12 @@ details[open] p{animation:up .35s both}
 <div><b data-ru="1–2 дня">1–2 күн</b><span data-ru="и ковёр готов">кілем дайын</span></div>
 <div><b data-ru="Бесплатно">Тегін</b><span data-ru="вывоз и доставка">алып кету және жеткізу</span></div>
 </div>
+
+<section class="pale" id="mult"><div class="wrap">
+<h2 data-ru="Что расскажет ваш ковёр">Кілеміңіздің айтары бар</h2>
+<div class="mult"><video id="mv" src="mult.mp4" poster="mult.jpg" width="720" height="1280" playsinline muted loop preload="none" aria-label="Ақжайық мульт-видеосы"></video>
+<button type="button" id="ms" data-ru="🔊 Смотреть со звуком">🔊 Дыбысымен көру</button></div>
+</div></section>
 
 <section id="price"><div class="wrap">
 <h2 data-ru="Цены">Бағасы</h2>
@@ -185,6 +194,14 @@ $('.lang button').forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
 id('w').oninput=id('h').oninput=calc;
 var s0='kk';try{s0=localStorage.getItem('l')||'kk'}catch(e){} lang(s0==='ru'?'ru':'kk');
 
+/* мульт-видео: көрінгенде дыбыссыз ойнайды, батырма дыбысын қосып басынан бастайды */
+(function(){var v=id('mv'),b=id('ms'),own=0;
+function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+b.onclick=function(){own=1;v.muted=false;v.currentTime=0;b.hidden=true;go()};
+v.onclick=function(){own=1;if(v.paused)go();else v.pause()};
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0].isIntersecting)v.pause();else if(!own&&!matchMedia('(prefers-reduced-motion:reduce)').matches)go()},{threshold:.4}).observe(v);
+})();
+
 /* анимация: сырғытқанда көпіршік ұшады, бет ашылғанда кілем өзі тазарып көрсетеді */
 (function(){
 var rug=id('rug'),inp=$('#rug input')[0],cv=id('foam'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -211,7 +228,7 @@ function play(){var t0=performance.now()+700,K=[[0,50],[700,96],[1000,96],[3000,
   if(t<4500)requestAnimationFrame(f);else demo=0})(performance.now())}
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!seen){seen=1;o.disconnect();play()}},{threshold:.45}).observe(rug);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-$('.facts b,section h2,.tbl caption,.tbl tr,.calc,.steps li,details,.brand img,.brand .btn').forEach(function(e){var g=e.parentNode.children;
+$('.facts b,section h2,.mult,.tbl caption,.tbl tr,.calc,.steps li,details,.brand img,.brand .btn').forEach(function(e){var g=e.parentNode.children;
  e.classList.add('rv');e.style.setProperty('--i',e.matches('.facts b')?[].indexOf.call(e.parentNode.parentNode.children,e.parentNode)*1.5:e.tagName==='TR'?[].indexOf.call(g,e):0);io.observe(e)});
 ['w','h'].forEach(function(i){id(i).addEventListener('input',function(){id('sum').animate([{transform:'scale(1.08)'},{transform:'none'}],{duration:260,easing:'ease-out'})})});
 id('sum').style.transformOrigin='left';
